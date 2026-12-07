@@ -51,4 +51,9 @@ public class TargetManager : MonoBehaviour
         }
 
     }
+
+    public void Out()
+    {
+        Debug.Log("Out!");
+    }
 }
