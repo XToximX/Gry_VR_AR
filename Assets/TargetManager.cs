@@ -11,16 +11,24 @@ public class TargetManager : MonoBehaviour
     public int currentScore = 0;
     public TextMeshProUGUI scoreTextValue;
 
+    public GameObject targetPrefab;
+    [SerializeField] List<Transform> targetSpawnPoints;
+    private int targetSpawnPointsCount;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        originalPostitions = new List<Vector3>();
-        originalRotation = new List<Quaternion>();
-        foreach (Transform t in targets)
-        {
-            originalPostitions.Add(t.position);
-            originalRotation.Add(t.rotation);
-        }
+        //originalPostitions = new List<Vector3>();
+        //originalRotation = new List<Quaternion>();
+        //foreach (Transform t in targets)
+        //{
+        //    originalPostitions.Add(t.position);
+        //    originalRotation.Add(t.rotation);
+        //}
+
+        targetSpawnPointsCount = targetSpawnPoints.Count;
+
+        StartCoroutine(SpawnTargetsCoorutine());
     }
 
     public void AddScore(int score)
@@ -50,6 +58,23 @@ public class TargetManager : MonoBehaviour
             index++;
         }
 
+    }
+
+    public void SpawnTarget(int pos)
+    {
+        GameObject target = Instantiate(targetPrefab, targetSpawnPoints[pos].position, Quaternion.identity);
+        target?.GetComponent<Target>().SetManager(this);
+    }
+
+    IEnumerator SpawnTargetsCoorutine()
+    {
+        WaitForSeconds wait = new WaitForSeconds(0.5f);
+
+        while(true)
+        {
+            SpawnTarget(Random.Range(0, targetSpawnPointsCount));
+            yield return wait;
+        }
     }
 
     public void Out()

@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 4661388737161310716}
   - component: {fileID: 365157555470793000}
   - component: {fileID: 7544851689359667224}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Target
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -29,13 +29,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4629174095678780581}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0.71511805, z: -0, w: 0.69900376}
-  m_LocalPosition: {x: 9.529719, y: 1.1570394, z: 5.719}
-  m_LocalScale: {x: 0.25915235, y: 0.4595613, z: 0.33910537}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 2, y: 2, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: -91.306, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &5914430245491649155
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -106,7 +106,7 @@ BoxCollider:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 64
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
@@ -133,13 +133,13 @@ Rigidbody:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 64
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
   m_UseGravity: 0
   m_IsKinematic: 0
   m_Interpolate: 0
-  m_Constraints: 0
+  m_Constraints: 112
   m_CollisionDetection: 0
 --- !u!114 &7544851689359667224
 MonoBehaviour:
@@ -155,4 +155,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   manager: {fileID: 0}
   score: 10
-  speed: 5
+  speed: 2

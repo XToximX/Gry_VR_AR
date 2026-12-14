@@ -11,11 +11,16 @@ public class Target : MonoBehaviour
         GetComponent<Rigidbody>().linearVelocity = Vector3.down * speed;
     }
 
+    public void SetManager(TargetManager manager)
+    {
+        this.manager = manager;
+    }
+
     private void OnCollisionEnter(Collision collision)
     {
         if(collision.gameObject.tag == "Bullet")
         {
-            //manager.AddScore(score);
+            manager.AddScore(10);
             Destroy(gameObject);
         }
         
@@ -26,6 +31,8 @@ public class Target : MonoBehaviour
         if(other.gameObject.CompareTag("Out"))
         {
             manager.Out();
+            manager.AddScore(-10);
+            Destroy(gameObject);
         }
     }
 }
